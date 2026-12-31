@@ -258,11 +258,12 @@ img {
   font-weight: 500;
 }
 
-.colina {
+/* Dibujo de la madriguera */
+.madriguera {
   width: 100vw;
   max-width: none;
-  height: clamp(90px, 15vw, 190px);
-  margin: clamp(8px, 2vw, 24px) calc(50% - 50vw) -1px;
+  height: clamp(215px, 32vw, 400px);
+  margin: clamp(16px, 3vw, 32px) calc(50% - 50vw) -1px;
 }
 
 /* Quiénes somos */
@@ -490,6 +491,7 @@ img {
 
 .visitanos dd {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 

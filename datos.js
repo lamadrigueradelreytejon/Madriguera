@@ -2,13 +2,13 @@
    DATOS DE LA ASOCIACIÓN: esto es lo único que hay que editar
    ============================================================ */
 const DATOS = {
-  whatsapp: '',    // enlace de invitación: https://chat.whatsapp.com/...
-  instagram: '',   // https://www.instagram.com/vuestro_usuario
+  whatsapp: 'https://chat.whatsapp.com/BCMfa7heEGKBZoV8Cw4FPs',    // enlace de invitación: https://chat.whatsapp.com/...
+  instagram: 'https://www.instagram.com/lamadrigueradelreytejon/',   // https://www.instagram.com/vuestro_usuario
   // ID del calendario PÚBLICO (Google Calendar > Configuración > Integrar el calendario)
-  calendario: '',  // algo como: abc123@group.calendar.google.com
+  calendario: 'lamadrigueradelreytejon@gmail.com',  // algo como: abc123@group.calendar.google.com
   direccion: '',   // calle, número y ciudad
   horario: '',     // por ejemplo: Sábados de 17:00 a 21:00
-  correo: ''
+  correo: 'lamadrigueradelreytejon@gmail.com'
 };
 // Fotos: { src: 'fotos/torneo.jpg', texto: 'Torneo de primavera' }
 const FOTOS = [];

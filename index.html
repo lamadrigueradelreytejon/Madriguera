@@ -13,7 +13,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap"
     />
-    <link rel="stylesheet" href="estilos.css" />
+    <link rel="stylesheet" href="estilos.css?v=3" />
   </head>
   <body>
     <!-- BARRA DE ARRIBA -->
@@ -64,51 +64,70 @@
               </div>
             </div>
           </div>
-          <svg class="madriguera" viewBox="255 0 690 380" role="img" aria-label="Una madriguera por dentro: unos tejones juegan a la mesa, otro lee y otro duerme">
-            <!-- Roble (se ve en pantallas anchas) -->
-            <g transform="translate(1084 124) scale(.7) translate(-1084 -120)"><path d="M1066 120c10-30 8-60 2-84h34c-6 26-6 56 8 88z" fill="#141414" />
-            <path d="M1010 44c-26-4-34-38-8-48-4-28 30-42 48-24 14-24 56-20 62 6 28-8 48 20 32 40 20 18 2 46-22 40-14 18-42 16-52 0-16 12-50 8-60-14z" fill="#e09c00" /></g>
+          <svg class="madriguera" viewBox="255 0 690 380" role="img" aria-label="Una madriguera por dentro: tejones con sombreros de mago juegan una partida, leen, ven una película, duermen y preparan pociones">
+            <!-- Fondo: castillo y roble (se ven en pantallas anchas) -->
+            <path d="M30 128V52h-8V28h12v10h10V28h12v10h10V28h12v24h-8v18h46V54h12v8h10v-8h12v70zM50 28V2l24 8-20 8v10z" fill="#e09c00" />
+            <path d="M48 74a7 7 0 0 1 14 0v14H48z" fill="#fb0" />
+            <g transform="translate(1084 124) scale(.7) translate(-1084 -120)"><path d="M1066 120c10-30 8-60 2-84h34c-6 26-6 56 8 88z" fill="#141414" /><path d="M1010 44c-26-4-34-38-8-48-4-28 30-42 48-24 14-24 56-20 62 6 28-8 48 20 32 40 20 18 2 46-22 40-14 18-42 16-52 0-16 12-50 8-60-14z" fill="#e09c00" /></g>
             <!-- Colina del fondo y tierra -->
             <path d="M-1400 380V120C-500 130 0 150 330 88 560 46 700 60 900 92c300 40 700 20 1700 24v264z" fill="#e09c00" />
             <path d="M-1400 380V150C-500 160 60 160 330 116 480 92 640 84 760 96c200 22 700 40 1840 44v240z" fill="#303030" />
+            <!-- Raíces -->
+            <path d="M236 134c6 26-8 34 0 54M420 104c4 26-10 34-4 60M432 104c2 20 14 28 10 46M890 112c-4 26 12 30 4 56M1072 126c-4 20 8 26 2 42M1100 126c4 20-6 30 6 46M-10 158c6 26-8 40 0 66M1210 132c-6 40 14 50 4 86" fill="none" stroke="#e09c00" stroke-width="5" stroke-linecap="round" />
             <!-- Túneles -->
-            <g fill="none" stroke-linecap="round">
-              <path d="M345 296C400 330 450 300 520 292M690 292c60 14 100 26 160-2M672 250c60-30 104-70 100-150" stroke="#141414" stroke-width="54" />
-              <path d="M345 296C400 330 450 300 520 292M690 292c60 14 100 26 160-2M672 250c60-30 104-70 100-150" stroke="#e09c00" stroke-width="42" />
-            </g>
+            <g fill="none" stroke-linecap="round"><path d="M-130 296C-60 326 40 320 120 294M120 296C190 326 270 318 345 296M345 296C400 330 450 300 520 292M690 292c60 14 100 26 160-2M860 296c70 28 150 26 225 0M1085 296c80 28 170 26 250 0M690 240c50-30 86-60 82-140" stroke="#141414" stroke-width="54" /><path d="M-130 296C-60 326 40 320 120 294M120 296C190 326 270 318 345 296M345 296C400 330 450 300 520 292M690 292c60 14 100 26 160-2M860 296c70 28 150 26 225 0M1085 296c80 28 170 26 250 0M690 240c50-30 86-60 82-140" stroke="#e09c00" stroke-width="42" /></g>
             <!-- Salas -->
             <g fill="#fb0" stroke="#141414" stroke-width="6">
-              <path d="M262 318c-14-50 20-104 84-104s96 54 82 104c-20 14-146 14-166 0z" />
-              <path d="M462 328c-22-86 40-166 138-166s162 80 140 166c-28 18-250 18-278 0z" />
-              <path d="M776 318c-14-50 20-104 84-104s96 54 82 104c-20 14-146 14-166 0z" />
+              <path d="M-220 320c-16-66 22-134 90-134s106 68 90 134c-20 13-160 13-180 0z" /><path d="M30 320c-16-66 22-134 90-134s106 68 90 134c-20 13-160 13-180 0z" /><path d="M260 320c-16-66 22-134 90-134s106 68 90 134c-20 13-160 13-180 0z" /><path d="M765 320c-16-66 22-134 90-134s106 68 90 134c-20 13-160 13-180 0z" /><path d="M995 320c-16-66 22-134 90-134s106 68 90 134c-20 13-160 13-180 0z" /><path d="M1245 320c-16-66 22-134 90-134s106 68 90 134c-20 13-160 13-180 0z" />
+              <path d="M464 330c-26-116 24-200 136-200s162 84 136 200c-28 18-244 18-272 0z" />
             </g>
-            <!-- Raíces -->
-            <path d="M440 104c4 26-10 38-4 62M452 104c2 20 14 28 10 46M880 112c-4 26 12 34 4 60M200 140c6 26-8 40 0 66M1040 122c-6 40 16 60 4 100M1100 122c6 34-10 50 6 84" fill="none" stroke="#e09c00" stroke-width="5" stroke-linecap="round" />
-            <!-- Farol -->
-            <path d="M600 162v18" stroke="#141414" stroke-width="4" />
-            <path d="M588 180h24l6 26h-36z" fill="#fefbf6" stroke="#141414" stroke-width="4" stroke-linejoin="round" />
-            <!-- Sala central: partida -->
-            <path d="M486 326c0-50 14-72 40-72s40 22 40 72zM634 326c0-50 14-72 40-72s40 22 40 72z" fill="#303030" stroke="#141414" stroke-width="3" />
-            <use href="#tejon-cara" transform="translate(486 196) rotate(6 40 40) scale(0.8)" />
-            <use href="#tejon-cara" transform="translate(634 196) rotate(-6 40 40) scale(0.8)" />
-            <path d="M540 292h120v12H540z" fill="#fefbf6" stroke="#141414" stroke-width="4" /><path d="M556 304h12v30h-12zM632 304h12v30h-12z" fill="#141414" />
-            <path d="M600 258l16 9v17l-16 9-16-9v-17z" fill="#fb0" stroke="#141414" stroke-width="3" stroke-linejoin="round" /><path d="M600 266l9 15h-18z" fill="#141414" />
-            <!-- Sala izquierda: durmiendo -->
-            <path d="M282 322c-4-34 22-54 62-54s70 22 66 54z" fill="#303030" stroke="#141414" stroke-width="3" />
-            <use href="#tejon-cara" transform="translate(284 264) rotate(-62 30 30) scale(0.6)" />
-            <path d="M326 322c0-22 22-34 46-34s40 12 38 34z" fill="#fefbf6" stroke="#141414" stroke-width="3" />
-            <path d="M338 250h12l-12 13h12M358 232h15l-15 16h15" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- Sala derecha: leyendo -->
-            <path d="M818 324c0-44 14-64 42-64s42 20 42 64z" fill="#303030" stroke="#141414" stroke-width="3" />
-            <use href="#tejon-cara" transform="translate(824 218) rotate(0 36 36) scale(0.72)" />
-            <path d="M860 300c-10-8-24-10-38-8v30c14-2 28 0 38 6 10-6 24-8 38-6v-30c-14-2-28 0-38 8z" fill="#fefbf6" stroke="#141414" stroke-width="4" stroke-linejoin="round" /><path d="M860 300v28" stroke="#141414" stroke-width="3" />
+            <!-- Sala del tesoro -->
+            <path d="M-206 322c10-30 40-46 76-46s72 18 78 46z" fill="#fefbf6" stroke="#141414" stroke-width="3" />
+            <path d="M-184 308h14M-160 294h14M-140 310h14M-84 308h14M-78 296h10" stroke="#e09c00" stroke-width="5" stroke-linecap="round" />
+            <path d="M-158 262h62v42h-62z" fill="#303030" stroke="#141414" stroke-width="4" /><path d="M-158 262c0-34 62-34 62 0z" fill="#e09c00" stroke="#141414" stroke-width="4" /><path d="M-134 256h14v18h-14z" fill="#fefbf6" stroke="#141414" stroke-width="3" />
+            <path d="M-72 214h8v60l-4 10-4-10zM-84 212h32v7h-32zM-72 196h8v16h-8z" fill="#fefbf6" stroke="#141414" stroke-width="3" stroke-linejoin="round" />
+            <!-- Sala de cine -->
+            <path d="M78 320c0-44 14-60 42-60s42 16 42 60z" fill="#303030" stroke="#141414" stroke-width="3" />
+            <use href="#tejon-cara" transform="translate(84 210) rotate(0 36 36) scale(0.72)" />
+            <path d="M94 234h22v17H94zM124 234h22v17h-22z" fill="#fefbf6" stroke="#141414" stroke-width="4" stroke-linejoin="round" /><path d="M116 240h8M97 237h16v11H97z" fill="#e09c00" stroke="#141414" stroke-width="2" /><path d="M127 237h16v11h-16z" fill="#fb0" />
+            <circle cx="108" cy="290" r="7" fill="#fefbf6" stroke="#141414" stroke-width="2" /><circle cx="120" cy="286" r="8" fill="#fefbf6" stroke="#141414" stroke-width="2" /><circle cx="132" cy="290" r="7" fill="#fefbf6" stroke="#141414" stroke-width="2" />
+            <path d="M98 292h44l-6 32h-32z" fill="#fefbf6" stroke="#141414" stroke-width="3" stroke-linejoin="round" /><path d="M107 293h7l2 30h-6zM126 293h7l-3 30h-6z" fill="#e09c00" />
+            <!-- Sala de dormir -->
+            <path d="M286 324c-4-34 22-54 62-54s70 22 66 54z" fill="#303030" stroke="#141414" stroke-width="3" />
+            <use href="#tejon-cara" transform="translate(288 266) rotate(-62 30 30) scale(0.6)" />
+            <path d="M330 324c0-22 22-34 46-34s40 12 38 34z" fill="#fefbf6" stroke="#141414" stroke-width="3" />
+            <path d="M346 238h13l-13 14h13M368 214h17l-17 18h17" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Sala central: la partida -->
+            <path d="M600 164v22" stroke="#141414" stroke-width="5" stroke-linecap="round" /><path d="M600 144c9 8 9 20 0 22-9-2-9-14 0-22z" fill="#fefbf6" stroke="#141414" stroke-width="2.500" />
+            <path d="M486 328c0-48 14-68 40-68s40 20 40 68zM634 328c0-48 14-68 40-68s40 20 40 68z" fill="#303030" stroke="#141414" stroke-width="3" />
+            <g transform="translate(490 212) rotate(4 37 37) scale(0.74)"><use href="#tejon-cara" /><use href="#sombrero" transform="translate(50 18)" /></g>
+            <g transform="translate(636 212) rotate(-4 37 37) scale(0.74)"><use href="#tejon-cara" /><use href="#casco" transform="translate(50 18)" /></g>
+            <path d="M536 298h128v11H536z" fill="#fefbf6" stroke="#141414" stroke-width="4" /><path d="M552 309h12v28h-12zM636 309h12v28h-12z" fill="#141414" />
+            <path d="M600 262l17 9.500v18l-17 9.500-17-9.500v-18z" fill="#fefbf6" stroke="#141414" stroke-width="3" stroke-linejoin="round" /><path d="M600 270l10 17h-20z" fill="#141414" />
+            <!-- Sala de lectura -->
+            <path d="M813 320c0-44 14-60 42-60s42 16 42 60z" fill="#303030" stroke="#141414" stroke-width="3" />
+            <g transform="translate(823 232) rotate(0 32 32) scale(0.64)"><use href="#tejon-cara" /><use href="#sombrero" transform="translate(50 18)" /></g>
+            <path d="M855 300c-11-8-26-10-42-8v32c16-2 31 0 42 6 11-6 26-8 42-6v-32c-16-2-31 0-42 8z" fill="#303030" stroke="#141414" stroke-width="4" stroke-linejoin="round" /><path d="M855 300v28" stroke="#141414" stroke-width="3" />
+            <path d="M834 299l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1zM876 299l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#fb0" />
+            <!-- Sala del cómic -->
+            <path d="M1043 320c0-44 14-60 42-60s42 16 42 60z" fill="#303030" stroke="#141414" stroke-width="3" />
+            <use href="#tejon-cara" transform="translate(1049 210) rotate(0 36 36) scale(0.72)" />
+            <path d="M1040 286h90v40h-90z" fill="#fefbf6" stroke="#141414" stroke-width="4" stroke-linejoin="round" /><path d="M1085 286v40" stroke="#141414" stroke-width="4" />
+            <path d="M1062 290l4 8 9-3-3 9 7 5-9 2 1 9-8-5-7 6-1-9-9-1 6-7-5-7 9 1z" fill="#fb0" stroke="#141414" stroke-width="2" /><path d="M1093 294h30v10h-30zM1093 309h12v11h-12zM1110 309h13v11h-13z" fill="#e09c00" stroke="#141414" stroke-width="2" />
+            <!-- Sala de pociones -->
+            <path d="M1262 322c0-44 12-62 36-62s36 18 36 62z" fill="#303030" stroke="#141414" stroke-width="3" />
+            <g transform="translate(1268 234) rotate(4 31 31) scale(0.62)"><use href="#tejon-cara" /><use href="#sombrero" transform="translate(50 18)" /></g>
+            <path d="M1334 286h72c8 24 0 40-16 40h-40c-16 0-24-16-16-40z" fill="#141414" /><ellipse cx="1370" cy="286" rx="40" ry="8" fill="#fefbf6" stroke="#141414" stroke-width="4" />
+            <g fill="#fefbf6" stroke="#141414" stroke-width="3"><circle cx="1358" cy="268" r="7" /><circle cx="1378" cy="256" r="9" /><circle cx="1362" cy="238" r="5" /></g>
             <!-- Entrada, con un tejón asomado -->
             <path d="M734 112c0-34 14-52 38-52s38 18 38 52z" fill="#e09c00" stroke="#141414" stroke-width="6" />
             <use href="#tejon-cara" transform="translate(745 64) rotate(0 27 27) scale(0.54)" />
             <path d="M722 122c2-14 14-20 26-16 14-6 34-6 48 0 12-4 26 4 28 18z" fill="#303030" />
+            <path d="M714 82v22" stroke="#141414" stroke-width="5" stroke-linecap="round" /><path d="M714 62c9 8 9 20 0 22-9-2-9-14 0-22z" fill="#fefbf6" stroke="#141414" stroke-width="2.500" /><path d="M832 86v22" stroke="#141414" stroke-width="5" stroke-linecap="round" /><path d="M832 66c9 8 9 20 0 22-9-2-9-14 0-22z" fill="#fefbf6" stroke="#141414" stroke-width="2.500" />
             <!-- Paseando por la colina -->
-            <use href="#tejon-lado" transform="translate(440 22) rotate(0) scale(0.95 0.95)" />
-            <use href="#tejon-lado" transform="translate(352 60) rotate(0) scale(0.56 0.56)" />
+            <path d="M604 100V26" stroke="#141414" stroke-width="5" stroke-linecap="round" /><circle cx="604" cy="22" r="8" fill="#fefbf6" stroke="#141414" stroke-width="3" />
+            <g transform="translate(440 20) scale(0.95)"><use href="#tejon-lado" /><use href="#sombrero" transform="translate(121 31) rotate(16) scale(.62)" /></g>
+            <g transform="translate(338 64) scale(0.56)"><use href="#tejon-lado" /><use href="#sombrero" transform="translate(121 31) rotate(16) scale(.62)" /></g>
           </svg>
         </div>
 
@@ -310,6 +329,18 @@
           <circle cx="112" cy="33" r="7" fill="#303030" stroke="#fefbf6" stroke-width="2.500" />
           <circle cx="131" cy="49" r="2.600" fill="#fefbf6" /><ellipse cx="156" cy="59" rx="5" ry="4" fill="#141414" />
         </g>
+        <!-- Sombrero de mago -->
+        <g id="sombrero" stroke="#141414" stroke-width="3" stroke-linejoin="round">
+          <path d="M-27-2c5-26 10-48 26-62 8-7 20-6 27 3-9-1-13 2-12 9 4 18 9 32 13 50z" fill="#303030" />
+          <path d="M-28-6c18 6 38 6 56 0l2 9c-20 7-40 7-60 0z" fill="#fb0" />
+          <path d="M-46 4c12-8 80-8 92 0-14 12-78 12-92 0z" fill="#303030" />
+          <path d="M1-42l3.500 7 7.500 1-5.500 5.500 1.500 7.500-7-3.500-7 3.500 1.500-7.500-5.500-5.500 7.500-1z" fill="#fb0" stroke="none" />
+        </g>
+        <!-- Casco con cuernos -->
+        <g id="casco" stroke="#141414" stroke-width="3" stroke-linejoin="round">
+          <path d="M-30-14c-20 0-30-14-26-34 8 14 18 16 32 16zM30-14c20 0 30-14 26-34-8 14-18 16-32 16z" fill="#fefbf6" />
+          <path d="M-36 6c0-32 14-46 36-46s36 14 36 46z" fill="#303030" /><path d="M-38-2h76v11h-76zM-6-39h12v38H-6z" fill="#fb0" />
+        </g>
         <path
           id="mp"
           d="M50 6c10 0 16 7 16 16 0 5-2 8-4 11 14 4 32 12 32 21 0 6-8 8-24 7 3 10 12 22 16 32 1 4-1 6-5 6H61c-3 0-4-2-5-4l-6-13-6 13c-1 2-2 4-5 4H19c-4 0-6-2-5-6 4-10 13-22 16-32C14 62 6 60 6 54c0-9 18-17 32-21-2-3-4-6-4-11 0-9 6-16 16-16z"
@@ -327,6 +358,6 @@
       </defs>
     </svg>
     <script src="datos.js"></script>
-    <script src="web.js"></script>
+    <script src="web.js?v=3"></script>
   </body>
 </html>

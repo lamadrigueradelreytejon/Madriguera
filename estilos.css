@@ -262,7 +262,7 @@ img {
 .madriguera {
   width: 100vw;
   max-width: none;
-  height: clamp(215px, 32vw, 400px);
+  height: clamp(215px, 32vw, 460px);
   margin: clamp(16px, 3vw, 32px) calc(50% - 50vw) -1px;
 }
 

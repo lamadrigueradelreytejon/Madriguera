@@ -9,10 +9,16 @@ Web de la asociación. No necesita instalar ni compilar nada.
 3. En **Source** elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
 4. En unos minutos estará en `https://USUARIO.github.io/REPOSITORIO/`.
 
+## Qué hay en cada archivo
+
+- `datos.js`: enlaces, dirección, horario, clubes, juegos y fotos.
+- `estilos.css`: el diseño. Los colores y las letras están al principio.
+- `index.html`: los textos fijos y el orden de las secciones.
+- `web.js`: el funcionamiento. No hace falta tocarlo.
+
 ## Cambiar los datos
 
-Todo está en `datos.js`: enlaces, dirección, horario, clubes, juegos y fotos.
-Puedes editarlo desde la propia web de GitHub con el icono del lápiz.
+Todo está en `datos.js`. Puedes editarlo desde la propia web de GitHub con el icono del lápiz.
 
 **WhatsApp:** pega el enlace de invitación del grupo. Como la web es pública, conviene activar la aprobación de nuevos miembros en los ajustes del grupo.
 

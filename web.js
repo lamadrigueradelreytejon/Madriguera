@@ -43,6 +43,7 @@
   all('[data-red]').forEach((a) =>
     enlazar(a, DATOS[a.dataset.red], 'Falta añadir el enlace de ' + (a.dataset.red === 'whatsapp' ? 'WhatsApp' : 'Instagram')),
   );
+  document.querySelectorAll('[data-invitados]').forEach((a) => enlazar(a, DATOS.invitados, 'Falta añadir el enlace de invitados'));
   enlazar(
     $('mapa'),
     DATOS.direccion && 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(DATOS.direccion),

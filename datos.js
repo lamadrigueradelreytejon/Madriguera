@@ -4,6 +4,7 @@
 const DATOS = {
   whatsapp: 'https://chat.whatsapp.com/BCMfa7heEGKBZoV8Cw4FPs',    // enlace de invitación: https://chat.whatsapp.com/...
   instagram: 'https://www.instagram.com/lamadrigueradelreytejon/',   // https://www.instagram.com/vuestro_usuario
+  invitados: 'https://script.google.com/macros/s/AKfycbzbZc4DIAsDfCwmNNhZmOwDszXPsSK7SeY5gEhETT6_HQpGxzXczjsROassjK2nkfIszA/exec',   // registro de invitados: https://script.google.com/macros/s/.../exec
   // ID del calendario PÚBLICO (Google Calendar > Configuración > Integrar el calendario)
   calendario: 'lamadrigueradelreytejon@gmail.com',  // algo como: abc123@group.calendar.google.com
   direccion: '',   // calle, número y ciudad

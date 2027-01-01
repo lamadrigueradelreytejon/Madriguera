@@ -12,7 +12,7 @@ const DATOS = {
 };
 // Una línea por foto, separadas por comas: { src: 'fotos/torneo.jpg', texto: 'Torneo de primavera' }
 // Mientras haya menos de 4, el carrete se completa con ilustraciones
-const FOTOS = [];
+const FOTOS = [src: 'fotos/fundadores.png', texto: 'Los primeros tejones'];
 const CLUBES = [
   { icono: 'libro',    nombre: 'Club de lectura', texto: 'Elegimos un libro entre todos, cada uno lo lee a su ritmo y luego nos juntamos para comentarlo. Da igual si te ha encantado o si lo has dejado a medias: las mejores charlas salen cuando no estamos de acuerdo.' },
   { icono: 'cartas',   nombre: 'Club de Magic: The Gathering', texto: 'Jugamos Commander completamente casual, con mazos entre bracket 2 y 3. Aquí se viene a echar partidas largas, probar cartas curiosas y reírse en la mesa, no a ganar en el tercer turno.' },

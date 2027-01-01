@@ -159,7 +159,7 @@
   // Clubes y juegos
   $('lista-clubes').innerHTML = CLUBES.map(
     (c) =>
-      `<article class="club"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONO[c.icono] || ICONO.meeple}</svg><div><h2>${esc(c.nombre)}</h2><p>${esc(c.texto)}</p></div></article>`,
+      `<article class="club"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONO[c.icono] || ICONO.meeple}</svg><div><h2>${esc(c.nombre)}</h2><p>${esc(c.texto)}</p>${c.delMes && c.delMes[1].trim() ? `<p class="del-mes"><span>${esc(c.delMes[0])}</span>${esc(c.delMes[1].trim())}</p>` : ''}</div></article>`,
   ).join('');
   const llano = (s) =>
     s

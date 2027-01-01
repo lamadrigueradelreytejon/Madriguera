@@ -646,6 +646,23 @@ img {
   font-size: 19px;
 }
 
+/* Lectura, película o cómic del mes: una etiqueta con punta de marcapáginas */
+.club .del-mes {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 10px 40px 12px 18px;
+  background: var(--dorado);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+  font: 700 24px/1.15 var(--letra-titulos);
+}
+
+.del-mes span {
+  display: block;
+  margin-bottom: 2px;
+  font: 700 15px/1.4 var(--letra-texto);
+}
+
 #lista-clubes {
   margin-bottom: 28px;
 }

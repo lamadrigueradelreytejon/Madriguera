@@ -12,7 +12,7 @@ const DATOS = {
 };
 // LO DEL MES: escribe el título entre las comillas ` `. Si lo dejas vacío, no sale nada en la web.
 const DEL_MES = {
-  lectura: ``,   // por ejemplo: `Dune, de Frank Herbert`
+  lectura: `La carretera`,   // por ejemplo: `Dune, de Frank Herbert`
   cine:    ``,   // por ejemplo: `La princesa prometida (1987)`
   comic:   ``    // por ejemplo: `Maus, de Art Spiegelman`
 };

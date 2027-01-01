@@ -227,7 +227,7 @@
     const lista = sel ? delDia(sel) : eventos.filter((e) => e.fin > new Date()).slice(0, 5);
     $('citas-t').textContent = sel
       ? sel.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (x) => x.toUpperCase())
-      : 'Próximas citas';
+      : 'Próximos eventos';
     $('citas').innerHTML = lista.length
       ? lista
           .map(

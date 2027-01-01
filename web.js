@@ -43,7 +43,6 @@
   all('[data-red]').forEach((a) =>
     enlazar(a, DATOS[a.dataset.red], 'Falta añadir el enlace de ' + (a.dataset.red === 'whatsapp' ? 'WhatsApp' : 'Instagram')),
   );
-  document.querySelectorAll('[data-invitados]').forEach((a) => enlazar(a, DATOS.invitados, 'Falta añadir el enlace de invitados'));
   enlazar(
     $('mapa'),
     DATOS.direccion && 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(DATOS.direccion),
@@ -123,7 +122,7 @@
       `<ellipse cx="300" cy="440" rx="420" ry="170" fill="#303030"/><g transform="translate(300 330) scale(2.1)">${[-34, -17, 0, 17, 34].map((r, i) => `<g transform="rotate(${r}) translate(0 -60)">${carta(0, 0, 0, i % 2 ? '#fb0' : '#fefbf6', i % 2 ? '#141414' : '#303030')}</g>`).join('')}</g>`,
     ],
     [
-      'Jugando en familia',
+      'Partidas relajadas',
       '#fefbf6',
       '<circle cx="300" cy="215" r="150" fill="#fb0"/>' +
         mesa +
@@ -134,15 +133,18 @@
   ];
 
   // Carrete
-  $('car').innerHTML = FOTOS.length
-    ? FOTOS.map(
-        (f) =>
-          `<figure><img src="${esc(f.src)}" alt="${esc(f.texto)}" loading="lazy"><figcaption>${esc(f.texto)}</figcaption></figure>`,
-      ).join('')
-    : ESCENAS.map(
+  const dibujos = ESCENAS.slice(0, FOTOS.length ? Math.max(0, 4 - FOTOS.length) : ESCENAS.length);
+  $('car').innerHTML =
+    FOTOS.map(
+      (f) =>
+        `<figure><img src="${esc(f.src)}" alt="${esc(f.texto)}" loading="lazy"><figcaption>${esc(f.texto)}</figcaption></figure>`,
+    ).join('') +
+    dibujos
+      .map(
         ([t, c, d]) =>
           `<figure><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" style="background:${c};box-shadow:inset 0 0 0 2px #141414" role="img" aria-label="Ilustración: ${t}">${d}</svg><figcaption>${t}</figcaption></figure>`,
-      ).join('');
+      )
+      .join('');
   $('n-fotos').hidden = FOTOS.length > 0;
   const mover = (n) => $('car').scrollBy({ left: n * ($('car').firstElementChild.offsetWidth + 16) });
   $('ant').onclick = () => mover(-1);
@@ -183,78 +185,109 @@
   ['q', 'fj', 'ft'].forEach((i) => $(i).addEventListener('input', filtrar));
   filtrar();
 
-  // Calendario
-  const id = DATOS.calendario,
-    enClaude = /claude/.test(location.hostname);
+  // Agenda: lee los eventos de Google Calendar y los pinta con el diseño de la web
+  const id = DATOS.calendario;
   enlazar(
     $('suscr'),
     id && 'https://calendar.google.com/calendar/embed?ctz=Europe%2FMadrid&src=' + encodeURIComponent(id),
     'Falta conectar el calendario de Google',
   );
-  if (id && !enClaude) {
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const mas = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const hora = (d) => d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+  const primerMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  let mes = primerMes,
+    sel = null,
+    eventos = [],
+    estado = 'Abriendo la agenda...';
+
+  // Eventos que tocan un día, también los que duran varios
+  const delDia = (d) => eventos.filter((e) => e.ini < mas(d, 1) && (e.fin > d || +e.ini === +d));
+  const cuando = (e) => {
+    const dia = e.ini.toLocaleDateString('es', { weekday: 'long' });
+    const ultimo = e.entero ? mas(e.fin, -1) : e.fin;
+    if (ultimo - e.ini > 864e5 || (e.entero && ultimo > e.ini))
+      return `${dia}, hasta el ${ultimo.toLocaleDateString('es', { day: 'numeric', month: 'long' })}`;
+    return e.entero ? `${dia}, todo el día` : `${dia}, ${hora(e.ini)} a ${hora(e.fin)}`;
+  };
+  const pintar = () => {
+    const n = mes.toLocaleDateString('es', { month: 'long' });
+    $('mes-n').textContent = n[0].toUpperCase() + n.slice(1) + ' ' + mes.getFullYear();
+    $('m-ant').disabled = mes <= primerMes;
+    let h = [...'LMXJVSD'].map((x) => `<b>${x}</b>`).join('') + '<span></span>'.repeat((mes.getDay() + 6) % 7);
+    for (let i = 1, t = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate(); i <= t; i++) {
+      const d = new Date(mes.getFullYear(), mes.getMonth(), i),
+        c = +d === +hoy ? ' class="hoy"' : '';
+      h += delDia(d).length
+        ? `<button${c} data-d="${i}" aria-pressed="${+d === +sel}" aria-label="${d.toLocaleDateString('es', { day: 'numeric', month: 'long' })}, ver citas">${i}</button>`
+        : `<span${c}>${i}</span>`;
+    }
+    $('dias').innerHTML = h;
+    const lista = sel ? delDia(sel) : eventos.filter((e) => e.fin > new Date()).slice(0, 5);
+    $('citas-t').textContent = sel
+      ? sel.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (x) => x.toUpperCase())
+      : 'Próximas citas';
+    $('citas').innerHTML = lista.length
+      ? lista
+          .map(
+            (e) =>
+              `<li><div class="dia">${e.ini.getDate()}<small>${e.ini.toLocaleDateString('es', { month: 'short' })}</small></div><strong>${esc(e.titulo)}</strong><div>${cuando(e)}${e.lugar ? '<br>' + esc(e.lugar) : ''}</div></li>`,
+          )
+          .join('')
+      : `<li class="vacia">${estado}</li>`;
+  };
+  $('dias').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const d = new Date(mes.getFullYear(), mes.getMonth(), +b.dataset.d);
+    sel = +d === +sel ? null : d;
+    pintar();
+    $('dias').querySelector(`[data-d="${b.dataset.d}"]`).focus();
+  };
+  const paso = (n) => {
+    mes = new Date(mes.getFullYear(), mes.getMonth() + n, 1);
+    sel = null;
+    pintar();
+  };
+  $('m-ant').onclick = () => paso(-1);
+  $('m-sig').onclick = () => paso(1);
+  pintar();
+
+  // Las fechas sin hora ("2027-01-16") se leen como día completo
+  const fecha = (t) => (t.length === 10 ? new Date(t + 'T00:00:00') : new Date(t));
+  const ejemplo = () => {
+    for (let i = 0; i < 180; i++) {
+      const d = mas(hoy, i);
+      SEMANA.filter((s) => s.dia === d.getDay()).forEach((s) => {
+        const a = (h) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), ...h.split(':'));
+        eventos.push({ titulo: s.titulo, ini: a(s.ini), fin: a(s.fin), entero: false, lugar: '' });
+      });
+    }
+    $('n-cal').hidden = false;
+    pintar();
+  };
+  const deGoogle = () => {
     $('google').innerHTML =
-      `<iframe title="Calendario de la asociación" loading="lazy" src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(id)}&ctz=Europe%2FMadrid&hl=es&wkst=2&showTitle=0&showPrint=0&mode=${innerWidth < 700 ? 'AGENDA' : 'MONTH'}"></iframe>`;
+      `<iframe title="Calendario de la asociación" loading="lazy" src="https://calendar.google.com/calendar/embed?src=${encodeURIComponent(id)}&ctz=Europe%2FMadrid&hl=es&wkst=2&showTitle=0&showPrint=0&mode=AGENDA"></iframe>`;
     $('google').hidden = false;
     $('propio').hidden = true;
-    $('n-cal').hidden = true;
-  } else if (id) {
-    $('propio').hidden = true;
-    $('n-cal').textContent = 'El calendario se abre en Google desde esta vista previa.';
-  } else {
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    let mes = new Date(hoy.getFullYear(), hoy.getMonth(), 1),
-      sel = null;
-    const delDia = (d) => SEMANA.filter((s) => s.dia === d.getDay()).map((s) => ({ ...s, d }));
-    const z = (n) => String(n).padStart(2, '0'),
-      f = (d, h) => `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}T${h.replace(':', '')}00`;
-    const pintar = () => {
-      const n = mes.toLocaleDateString('es', { month: 'long' });
-      $('mes-n').textContent = n[0].toUpperCase() + n.slice(1) + ' ' + mes.getFullYear();
-      let h =
-        'LMXJVSD'
-          .split('')
-          .map((x) => `<b>${x}</b>`)
-          .join('') + '<span></span>'.repeat((mes.getDay() + 6) % 7);
-      for (let i = 1, t = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate(); i <= t; i++) {
-        const d = new Date(mes.getFullYear(), mes.getMonth(), i),
-          c = +d === +hoy ? ' class="hoy"' : '';
-        h +=
-          d >= hoy && delDia(d).length
-            ? `<button${c} data-d="${i}" aria-pressed="${+d === +sel}" aria-label="${d.toLocaleDateString('es', { day: 'numeric', month: 'long' })}, ver citas">${i}</button>`
-            : `<span${c}>${i}</span>`;
-      }
-      $('dias').innerHTML = h;
-      let l = [];
-      if (sel) l = delDia(sel);
-      else
-        for (let i = 0; l.length < 4 && i < 60; i++)
-          l.push(...delDia(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + i)));
-      $('citas-t').textContent = sel ? 'Citas del día' : 'Próximas citas';
-      $('citas').innerHTML = l
-        .slice(0, 4)
-        .map(
-          (c) =>
-            `<li><div class="dia">${c.d.getDate()}<small>${c.d.toLocaleDateString('es', { month: 'short' })}</small></div><strong>${esc(c.titulo)}</strong><div>${c.d.toLocaleDateString('es', { weekday: 'long' })}, ${c.ini} a ${c.fin}</div></li>`,
-        )
-        .join('');
-    };
-    $('dias').onclick = (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      const d = new Date(mes.getFullYear(), mes.getMonth(), +b.dataset.d);
-      sel = +d === +sel ? null : d;
-      pintar();
-      $('dias').querySelector(`[data-d="${b.dataset.d}"]`).focus();
-    };
-    const paso = (n) => {
-      mes = new Date(mes.getFullYear(), mes.getMonth() + n, 1);
-      sel = null;
-      pintar();
-    };
-    $('m-ant').onclick = () => paso(-1);
-    $('m-sig').onclick = () => paso(1);
-    pintar();
-  }
+  };
+  if (!id || !DATOS.agenda || /claude/.test(location.hostname)) ejemplo();
+  else
+    fetch(DATOS.agenda + '?agenda=1')
+      .then((r) => r.json())
+      .then((lista) => {
+        eventos = lista.map((e) => ({
+          titulo: e.titulo,
+          lugar: e.lugar,
+          entero: e.ini.length === 10,
+          ini: fecha(e.ini),
+          fin: fecha(e.fin),
+        }));
+        estado = 'De momento no hay nada apuntado. Pregunta en el grupo de WhatsApp.';
+        pintar();
+      })
+      .catch(deGoogle); // si la app no responde, sale el calendario de Google
   ir();
 }

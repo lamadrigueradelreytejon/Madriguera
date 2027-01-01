@@ -4,14 +4,15 @@
 const DATOS = {
   whatsapp: 'https://chat.whatsapp.com/BCMfa7heEGKBZoV8Cw4FPs',    // enlace de invitación: https://chat.whatsapp.com/...
   instagram: 'https://www.instagram.com/lamadrigueradelreytejon/',   // https://www.instagram.com/vuestro_usuario
-  invitados: 'https://script.google.com/macros/s/AKfycbzbZc4DIAsDfCwmNNhZmOwDszXPsSK7SeY5gEhETT6_HQpGxzXczjsROassjK2nkfIszA/exec',   // registro de invitados: https://script.google.com/macros/s/.../exec
+  agenda: 'https://script.google.com/macros/s/AKfycbzbZc4DIAsDfCwmNNhZmOwDszXPsSK7SeY5gEhETT6_HQpGxzXczjsROassjK2nkfIszA/exec',   // app de Google que lee los eventos del calendario
   // ID del calendario PÚBLICO (Google Calendar > Configuración > Integrar el calendario)
   calendario: 'lamadrigueradelreytejon@gmail.com',  // algo como: abc123@group.calendar.google.com
   direccion: '',   // calle, número y ciudad
   horario: '',     // por ejemplo: Sábados de 17:00 a 21:00
   correo: 'lamadrigueradelreytejon@gmail.com'
 };
-// Fotos: { src: 'fotos/torneo.jpg', texto: 'Torneo de primavera' }
+// Una línea por foto, separadas por comas: { src: 'fotos/torneo.jpg', texto: 'Torneo de primavera' }
+// Mientras haya menos de 4, el carrete se completa con ilustraciones
 const FOTOS = [];
 const CLUBES = [
   { icono: 'libro',    nombre: 'Club de lectura', texto: 'Elegimos un libro entre todos, cada uno lo lee a su ritmo y luego nos juntamos para comentarlo. Da igual si te ha encantado o si lo has dejado a medias: las mejores charlas salen cuando no estamos de acuerdo.' },
@@ -21,11 +22,11 @@ const CLUBES = [
 ];
 // [nombre, tipo, mín. jugadores, máx. jugadores, minutos]
 const JUEGOS = [
-  ['¡Aventureros al Tren! Europa','Familiar',2,5,60],['7 Wonders','Cartas',3,7,30],['Azul','Abstracto',2,4,45],['Carcassonne','Familiar',2,5,45],
+  ['¡Aventureros al Tren! Europa','Ligero',2,5,60],['7 Wonders','Cartas',3,7,30],['Azul','Abstracto',2,4,45],['Carcassonne','Ligero',2,5,45],
   ['Catan','Estrategia',3,4,90],['Código Secreto','Grupos',2,8,15],['Dixit','Grupos',3,6,30],['Gloomhaven','Cooperativo',1,4,120],
   ['Pandemic','Cooperativo',2,4,45],['Root','Estrategia',2,4,90],['Terraforming Mars','Estrategia',1,5,120],['Virus!','Cartas',2,6,20],['Wingspan','Estrategia',1,5,70]
 ];
-// Citas de ejemplo que se repiten cada semana (0 domingo ... 6 sábado). Solo se ven sin calendario de Google.
+// Citas de ejemplo (0 domingo ... 6 sábado). En la web publicada no salen: se usan las de Google.
 const SEMANA = [
   { dia: 6, ini: '17:00', fin: '21:00', titulo: 'Tarde de juegos abierta' }
 ];

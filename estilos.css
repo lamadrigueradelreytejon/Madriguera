@@ -192,16 +192,51 @@ img {
   display: flex;
 }
 
+/* Logo que lleva al inicio: un estandarte que cuelga de la barra */
 .barra-logo {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 14px;
+  height: 64px;
   margin-right: auto;
-  padding: 4px;
-  background: var(--dorado);
-  border-radius: 8px;
+  text-decoration: none;
 }
 
-.barra-logo img {
+.estandarte {
+  position: relative;
+  align-self: flex-start;
+  flex: none;
+  width: 76px;
+  height: 104px;
+  padding: 10px 0 0;
+  background: var(--negro);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+}
+
+/* Tela dorada, con el borde negro alrededor */
+.estandarte::before {
+  content: "";
+  position: absolute;
+  inset: 0 5px 6px;
+  background: linear-gradient(var(--dorado-oscuro), var(--dorado) 30%);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+}
+
+.estandarte img {
+  position: relative;
   width: auto;
-  height: 44px;
+  height: 74px;
+  margin: auto;
+  transition: transform 0.2s;
+}
+
+.barra-logo:hover img {
+  transform: scale(1.06);
+}
+
+.barra-nombre {
+  font: 700 27px/1 var(--letra-titulos);
 }
 
 .pestana {
@@ -341,27 +376,75 @@ img {
 }
 
 .calendario .botones {
-  margin-top: 20px;
+  margin-top: 36px;
 }
 
-.calendario-columnas {
+/* Agenda abierta: tapas negras, dos hojas y anillas en el centro */
+.agenda {
+  position: relative;
   display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: clamp(20px, 4vw, 56px);
+  grid-template-columns: 1fr 1fr;
+  padding: 14px;
+  background: var(--negro);
+  border-radius: 18px;
+}
+
+.mes,
+.apuntes {
+  padding: clamp(18px, 3vw, 36px);
+  background: var(--crema);
 }
 
 .mes {
-  padding: clamp(12px, 2vw, 24px);
-  background: var(--blanco);
-  border-radius: 12px;
+  padding-right: clamp(32px, 4vw, 52px);
+  border-radius: 8px 0 0 8px;
+  box-shadow: inset -18px 0 18px -18px rgb(0 0 0 / 0.45);
 }
 
-/* El calendario de Google, cuando esté conectado */
-.mes iframe {
+.apuntes {
+  padding-left: clamp(32px, 4vw, 52px);
+  border-radius: 0 8px 8px 0;
+  box-shadow: inset 18px 0 18px -18px rgb(0 0 0 / 0.45);
+}
+
+/* Anillas */
+.agenda::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 34px auto 34px calc(50% - 20px);
+  width: 40px;
+  background:
+    radial-gradient(circle at 5px 50%, var(--negro) 4px, transparent 5px) 0 0 / 40px 44px repeat-y,
+    radial-gradient(circle at 35px 50%, var(--negro) 4px, transparent 5px) 0 0 / 40px 44px repeat-y,
+    linear-gradient(transparent 19px, var(--dorado-oscuro) 19px 25px, transparent 25px) 0 0 / 40px 44px repeat-y;
+}
+
+/* Cinta para marcar la página */
+.agenda::after {
+  content: "";
+  position: absolute;
+  right: 56px;
+  bottom: -26px;
+  width: 22px;
+  height: 42px;
+  background: var(--gris);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+
+/* Calendario de Google, solo si la agenda no puede cargar */
+.agenda-google {
+  padding: 14px;
+  background: var(--negro);
+  border-radius: 18px;
+}
+
+.agenda-google iframe {
   display: block;
   width: 100%;
   height: 560px;
   border: 0;
+  border-radius: 8px;
 }
 
 .mes header {
@@ -387,7 +470,12 @@ img {
 }
 
 .mes header button:hover {
-  background: #eee;
+  background: var(--linea);
+}
+
+.mes header button:disabled {
+  opacity: 0.25;
+  cursor: default;
 }
 
 .dias {
@@ -436,7 +524,7 @@ img {
 }
 
 .citas {
-  margin: 12px 0 20px;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -446,7 +534,12 @@ img {
   grid-template-columns: 58px 1fr;
   gap: 2px 14px;
   padding: 14px 0;
-  border-top: 2px solid var(--negro);
+  border-top: 1px solid var(--dorado-oscuro); /* renglones */
+}
+
+.citas .vacia {
+  display: block;
+  color: var(--texto-suave);
 }
 
 .citas strong {
@@ -679,8 +772,52 @@ img {
 
 /* ---------- 8. AJUSTES PARA MÓVIL ---------- */
 @media (max-width: 760px) {
-  .calendario-columnas {
+  /* La agenda se abre hacia arriba, con las anillas en horizontal */
+  .agenda {
     grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .mes {
+    padding: 18px 12px 34px;
+    border-radius: 8px 8px 0 0;
+    box-shadow: inset 0 -18px 18px -18px rgb(0 0 0 / 0.45);
+  }
+
+  .apuntes {
+    padding: 38px 18px 24px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: inset 0 18px 18px -18px rgb(0 0 0 / 0.45);
+  }
+
+  .agenda::before {
+    display: none;
+  }
+
+  .apuntes::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: auto 24px;
+    height: 40px;
+    margin-top: -58px;
+    background:
+      radial-gradient(circle at 50% 5px, var(--negro) 4px, transparent 5px) 50% 0 / 44px 40px repeat-x,
+      radial-gradient(circle at 50% 35px, var(--negro) 4px, transparent 5px) 50% 0 / 44px 40px repeat-x,
+      linear-gradient(90deg, transparent 19px, var(--dorado-oscuro) 19px 25px, transparent 25px) 50% 0 / 44px 40px repeat-x;
+  }
+
+  .barra-nombre {
+    display: none;
+  }
+
+  .estandarte {
+    width: 62px;
+    height: 86px;
+  }
+
+  .estandarte img {
+    height: 60px;
   }
 }
 

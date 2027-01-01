@@ -7,8 +7,7 @@ const DATOS = {
   agenda: 'https://script.google.com/macros/s/AKfycbzbZc4DIAsDfCwmNNhZmOwDszXPsSK7SeY5gEhETT6_HQpGxzXczjsROassjK2nkfIszA/exec',   // app de Google que lee los eventos del calendario
   // ID del calendario PÚBLICO (Google Calendar > Configuración > Integrar el calendario)
   calendario: 'lamadrigueradelreytejon@gmail.com',  // algo como: abc123@group.calendar.google.com
-  direccion: '',   // calle, número y ciudad
-  horario: '',     // por ejemplo: Sábados de 17:00 a 21:00
+  direccion: 'Av. Federico Anaya 62, local 23, Salamanca',
   correo: 'lamadrigueradelreytejon@gmail.com'
 };
 // Una línea por foto, separadas por comas: { src: 'fotos/torneo.jpg', texto: 'Torneo de primavera' }

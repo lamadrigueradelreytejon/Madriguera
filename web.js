@@ -50,7 +50,6 @@
   );
   $('datos').innerHTML = [
     ['Dónde', DATOS.direccion],
-    ['Cuándo', DATOS.horario],
     ['Correo', DATOS.correo],
   ]
     .map(([a, b]) => `<div><dt>${a}</dt><dd>${b ? esc(b) : '<span class="nota">Por añadir</span>'}</dd></div>`)
@@ -220,7 +219,7 @@
       const d = new Date(mes.getFullYear(), mes.getMonth(), i),
         c = +d === +hoy ? ' class="hoy"' : '';
       h += delDia(d).length
-        ? `<button${c} data-d="${i}" aria-pressed="${+d === +sel}" aria-label="${d.toLocaleDateString('es', { day: 'numeric', month: 'long' })}, ver citas">${i}</button>`
+        ? `<button${c} data-d="${i}" aria-pressed="${+d === +sel}" aria-label="${d.toLocaleDateString('es', { day: 'numeric', month: 'long' })}, ver eventos">${i}</button>`
         : `<span${c}>${i}</span>`;
     }
     $('dias').innerHTML = h;
